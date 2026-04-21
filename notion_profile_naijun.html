@@ -1,0 +1,417 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .page {
+    font-family: 'Noto Sans KR', sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    color: var(--color-text-primary);
+    line-height: 1.7;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .badge-blue { background: #E6F1FB; color: #0C447C; }
+  .badge-amber { background: #FAEEDA; color: #633806; }
+  .badge-teal { background: #E1F5EE; color: #085041; }
+  .badge-coral { background: #FAECE7; color: #4A1B0C; }
+  .badge-purple { background: #EEEDFE; color: #26215C; }
+
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #EEEDFE;
+    color: #3C3489;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 500;
+    flex-shrink: 0;
+    font-family: 'Noto Serif KR', serif;
+  }
+
+  .hero-text h1 {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .hero-text .sub {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+  }
+
+  .hero-text .tagline {
+    font-size: 13.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .section {
+    margin-bottom: 2.2rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-text-tertiary);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .story-block {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem 1.5rem;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    border-left: 2.5px solid #534AB7;
+    line-height: 1.75;
+  }
+
+  .story-block strong {
+    color: var(--color-text-primary);
+    font-weight: 500;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem 1.1rem;
+  }
+
+  .card .card-icon {
+    font-size: 18px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .card .card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 3px;
+  }
+
+  .card .card-desc {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .tl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #534AB7;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .tl-line {
+    width: 1px;
+    flex: 1;
+    background: var(--color-border-tertiary);
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+
+  .tl-item:last-child .tl-line { display: none; }
+
+  .tl-content {
+    padding-bottom: 1.25rem;
+    flex: 1;
+  }
+
+  .tl-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .tl-meta {
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+    margin-top: 2px;
+    margin-bottom: 4px;
+  }
+
+  .tl-body {
+    font-size: 12.5px;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+  }
+
+  .cert-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    font-size: 13px;
+  }
+
+  .cert-item .cert-name {
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .cert-item .cert-org {
+    font-size: 12px;
+    color: var(--color-text-tertiary);
+  }
+
+  .vision-block {
+    background: #EEEDFE;
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem 1.5rem;
+    font-size: 13.5px;
+    color: #3C3489;
+    line-height: 1.75;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-top: 0.5rem;
+  }
+
+  .portfolio-btn {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 8px 18px;
+    background: #534AB7;
+    color: #fff;
+    border-radius: var(--border-radius-md);
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    margin: 1.75rem 0;
+  }
+
+  .placeholder-img {
+    width: 100%;
+    height: 160px;
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-lg);
+    border: 0.5px dashed var(--color-border-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--color-text-tertiary);
+    margin-top: 10px;
+  }
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="avatar">김</div>
+    <div class="hero-text">
+      <h1>김나이준</h1>
+      <div class="sub">연세대학교 경영학과 2학년 · 디지털예술학 연계전공 지원</div>
+      <div class="tagline">경영 지성과 디지털 기술로 역사적 유산을 영원한 자산으로 기록합니다.</div>
+      <div class="badges-row">
+        <span class="badge badge-purple">디지털 헤리티지</span>
+        <span class="badge badge-blue">RWA · 블록체인</span>
+        <span class="badge badge-teal">인포그래픽</span>
+        <span class="badge badge-amber">브랜딩</span>
+        <span class="badge badge-coral">인터랙티브 미디어</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">나의 이야기</div>
+    <div class="story-block">
+      2019년, 중학생이던 저는 1934년 양평경찰서의 극비 수사 기록에서 <strong>고조부 김영두 독립지사</strong>의 함자를 처음 마주했습니다. 90년간 먼지 속에 잠들어 있던 그 이름을 채굴하듯 찾아내던 순간, '기록의 힘'이 저의 삶을 관통했습니다.<br><br>
+      이 경험은 저를 단순한 경영학도가 아닌, <strong>역사와 기술과 예술의 교차점</strong>에 서게 했습니다. 디지털예술학 연계전공은 그 사명을 실현할 유일한 통로입니다.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">관심 분야</div>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">📜</span>
+        <div class="card-title">디지털 헤리티지</div>
+        <div class="card-desc">역사 사료를 디지털 자산으로 보존하는 기술 연구</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">📊</span>
+        <div class="card-title">데이터 시각화</div>
+        <div class="card-desc">인포그래픽 · 모션 그래픽으로 역사적 가치를 재해석</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎮</span>
+        <div class="card-title">인터랙티브 아트</div>
+        <div class="card-desc">사용자가 사료를 직접 '발굴'하는 체험형 전시 기획</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔗</span>
+        <div class="card-title">RWA · 블록체인</div>
+        <div class="card-desc">무형 유산을 토큰화하는 공공 브랜딩 신패러다임</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">주요 활동 및 이력</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">독립유공자 5대손 · 사료 발굴 활동</div>
+          <div class="tl-meta">2019 · 대통령 표창 증빙 보유</div>
+          <div class="tl-body">고조부 김영두 지사 관련 1934년 양평경찰서 극비 문서 발굴. 훼손된 사료 복원 및 기록화 참여.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">연세대학교 경영학과 입학</div>
+          <div class="tl-meta">2024 · 현재 2학년</div>
+          <div class="tl-body">경영 전략, 마케팅, 브랜딩 이론을 기반으로 공공 콘텐츠 기획 역량 개발 중.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">디지털예술학 연계전공 지원</div>
+          <div class="tl-meta">2025</div>
+          <div class="tl-body">경영 지성과 디지털 아트를 융합하여 역사 유산 디지털화 프로젝트 수행 계획.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">자격 사항</div>
+    <div class="cert-row">
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">자격증 명칭</div>
+          <div class="cert-org">발급 기관 · 취득 연도</div>
+        </div>
+        <span class="badge badge-teal">보유</span>
+      </div>
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">자격증 명칭 2</div>
+          <div class="cert-org">발급 기관 · 취득 연도</div>
+        </div>
+        <span class="badge badge-teal">보유</span>
+      </div>
+    </div>
+    <p style="font-size: 12px; color: var(--color-text-tertiary); margin-top: 8px;">※ 실제 보유 자격증으로 교체해 주세요</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">포트폴리오 작업물</div>
+    <div class="placeholder-img">작업물 이미지 / 링크 삽입 공간 (그래픽, 디자인, 영상 등)</div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">비전</div>
+    <div class="vision-block">
+      "기록은 잠들 뿐 사라지지 않는다."<br><br>
+      공군 콘텐츠 제작병으로 군의 명예를 기록하고, 이후 공공기관에서 국가의 브랜드 가치를 RWA 기반 콘텐츠로 자산화하는 크리에이티브 디렉터가 되겠습니다. 붓 대신 픽셀과 데이터를 든 현대판 독립군으로, 대한민국의 가치를 영원히 지켜내겠습니다.
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-label">연락처 및 포트폴리오</div>
+    <div class="contact-row">📧 이메일 주소를 여기에 입력하세요</div>
+    <a class="portfolio-btn" href="https://bit.ly/나이준포트폴리오" target="_blank">포트폴리오 보기 →</a>
+  </div>
+
+</div>
